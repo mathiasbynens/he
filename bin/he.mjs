@@ -93,12 +93,12 @@ const main = () => {
 				"\techo '&copy; &#x1D306;' | he --decode",
 			].join('\n'),
 		);
-		return process.exit(option ? 0 : 1);
+		return option ? 0 : 1;
 	}
 
 	if (/^(?:-v|--version)$/.test(option)) {
 		log('v%s', version);
-		return process.exit(0);
+		return 0;
 	}
 
 	for (const string of strings) {
@@ -112,7 +112,7 @@ const main = () => {
 		if (!action) {
 			log('Error: he requires at least one option and a string argument.');
 			log('Try `he --help` for more information.');
-			return process.exit(1);
+			return 1;
 		}
 		try {
 			log(he[action](string, options));
@@ -124,21 +124,22 @@ const main = () => {
 			log('https://github.com/mathiasbynens/he/issues/new');
 			log('\nStack trace using he@%s:\n', version);
 			log(error.stack);
-			return process.exit(1);
+			return 1;
 		}
 	}
 	if (!count) {
 		log('Error: he requires a string argument.');
 		log('Try `he --help` for more information.');
-		return process.exit(1);
+		return 1;
 	}
 	// Exit with status 0 after the loop, in case multiple strings were passed in.
-	return process.exit(0);
+	return 0;
 };
 
+// Let Node flush pending writes to stdout before exiting.
 if (stdin.isTTY) {
 	// Handle shell arguments.
-	main();
+	process.exitCode = main();
 } else {
 	// Either the script is called from within a non-TTY context, or `stdin`
 	// content is being piped in.
@@ -149,7 +150,8 @@ if (stdin.isTTY) {
 		timeout = setTimeout(() => {
 			// …if no piped data arrived after a whole minute, handle shell
 			// arguments instead.
-			main();
+			stdin.pause();
+			process.exitCode = main();
 		}, 60_000);
 	}
 	let data = '';
@@ -158,8 +160,9 @@ if (stdin.isTTY) {
 		data += chunk;
 	});
 	stdin.on('end', () => {
+		clearTimeout(timeout);
 		strings.push(data.trim());
-		main();
+		process.exitCode = main();
 	});
 	stdin.resume();
 }
