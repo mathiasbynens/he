@@ -31,6 +31,14 @@ test('cli: --escape', async () => {
 	assert.equal(stdout, '&lt;img src=&quot;x&quot;&gt;\n\n');
 });
 
+test('cli: flushes large escaped output to a pipe', async () => {
+	const count = 150_000;
+	const { code, stdout } = await run(['--escape'], '&'.repeat(count));
+	assert.equal(code, 0);
+	assert.equal(stdout.length, count * 5 + 1);
+	assert.equal(stdout, '&amp;'.repeat(count) + '\n');
+});
+
 test('cli: --decode via stdin', async () => {
 	const { code, stdout } = await run(['--decode'], '&copy; &#x1D306;\n');
 	assert.equal(code, 0);
