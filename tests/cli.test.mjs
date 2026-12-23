@@ -56,6 +56,27 @@ test('cli: --decode --strict reports parse errors', async () => {
 	assert.match(stdout, /Error: failed to decode\./);
 });
 
+test('cli: --strict does not turn --encode into --decode', async () => {
+	for (const args of [
+		['--encode', '--strict'],
+		['--strict', '--encode'],
+	]) {
+		const { code, stdout } = await run(args, '<b>&lt;');
+		assert.equal(code, 0);
+		assert.equal(stdout, '&#x3C;b&#x3E;&#x26;lt;\n');
+	}
+	const { code, stdout } = await run(['--encode', '--strict'], 'a\x01b');
+	assert.equal(code, 1);
+	assert.match(stdout, /Parse error: forbidden code point/);
+	assert.match(stdout, /Error: failed to encode\./);
+});
+
+test('cli: --strict without an action decodes', async () => {
+	const { code, stdout } = await run(['--strict'], '&copy;');
+	assert.equal(code, 0);
+	assert.equal(stdout, '\u00A9\n');
+});
+
 test('cli: --version', async () => {
 	const { code, stdout } = await run(['--version']);
 	assert.equal(code, 0);

@@ -68,7 +68,9 @@ const flags = new Map([
 	[
 		'--strict',
 		() => {
-			action = 'decode';
+			// `strict` applies to encoding as well, so don’t override an action
+			// that was already set.
+			action ??= 'decode';
 			options.strict = true;
 		},
 	],
@@ -84,7 +86,7 @@ const main = () => {
 			[
 				'\nUsage:\n',
 				'\the [--escape] string',
-				'\the [--encode] [--use-named-refs] [--everything] [--allow-unsafe] [--decimal] string',
+				'\the [--encode] [--use-named-refs] [--everything] [--allow-unsafe] [--decimal] [--strict] string',
 				'\the [--decode] [--attribute] [--strict] string',
 				'\the [-v | --version]',
 				'\the [-h | --help]',

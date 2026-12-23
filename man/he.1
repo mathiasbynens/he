@@ -11,6 +11,8 @@
 .br
 .Op Fl -encode Fl -use-named-refs Fl -everything Fl -allow-unsafe Ar string
 .br
+.Op Fl -encode Fl -strict Ar string
+.br
 .Op Fl -decode Ar string
 .br
 .Op Fl -decode Fl -attribute Ar string
@@ -37,6 +39,8 @@ Encode every symbol in the input string, even safe printable ASCII symbols.
 Encode non-ASCII characters only. This leaves unsafe HTML/XML symbols like `&`, `<`, `>`, `"`, and `'` intact.
 .It Sy "--encode --decimal"
 Use decimal digits rather than hexadecimal digits for encoded character references, e.g. output `&#169;` instead of `&#xA9;`.
+.It Sy "--encode --strict"
+Throw an error if the input contains a code point that is not allowed in HTML.
 .It Sy "--decode"
 Takes a string of HTML and decode any named and numerical character references in it using the algorithm described in the HTML spec.
 .It Sy "--decode --attribute"
