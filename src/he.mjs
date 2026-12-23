@@ -32,7 +32,7 @@ const escapeMap = new Map([
 	['`', '&#x60;'],
 ]);
 
-const regexInvalidEntity = /&#(?:[xX][^a-fA-F0-9]|[^0-9xX])/;
+const regexInvalidEntity = /&#(?:[xX](?:[^a-fA-F0-9]|$)|[^0-9xX]|$)/;
 
 /*--------------------------------------------------------------------------*/
 
