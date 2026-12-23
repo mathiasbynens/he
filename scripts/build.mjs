@@ -15,7 +15,7 @@ import { regexNamedReferenceSource } from './named-reference-regex.mjs';
 
 const regexDecimalEscapeSource = '&#([0-9]+)(;?)';
 const regexHexadecimalEscapeSource = '&#[xX]([a-fA-F0-9]+)(;?)';
-const regexAmbiguousAmpersandSource = '&([0-9a-zA-Z]+)';
+const regexAmbiguousAmpersandSource = '&[0-9a-zA-Z]+(;?)';
 
 const regexDecodeSource = [
 	regexNamedReferenceSource,

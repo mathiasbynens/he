@@ -185,7 +185,7 @@ const decode = (html, options) => {
 	if (strict && regexInvalidEntity.test(html)) {
 		parseError('malformed character reference');
 	}
-	return html.replace(regexDecode, ($0, $1, $2, $3, $4, $5, $6, $7) => {
+	return html.replace(regexDecode, ($0, $1, $2, $3, $4, $5, $6, $7, $8) => {
 		if ($1) {
 			// Note: there is no need to check `decodeMap.has($1)`.
 			return decodeMap.get($1);
@@ -232,7 +232,9 @@ const decode = (html, options) => {
 
 		// If we’re still here, the ambiguous ampersand group matched; it’s an
 		// ambiguous ampersand for sure. https://mths.be/notes/ambiguous-ampersands
-		if (strict) {
+		// This is only a parse error if it is followed by a semicolon.
+		const semicolon = $8;
+		if (strict && semicolon) {
 			parseError('named character reference was not recognized');
 		}
 		return $0;
