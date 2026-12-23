@@ -6328,6 +6328,54 @@ test('decode', () => {
 		'Parse error: decoding `&#Z` in strict mode',
 	);
 	assert.equal(
+		he.decode('&#', {
+			strict: false,
+		}),
+		'&#',
+		'Decoding `&#` with no digits in error-tolerant mode',
+	);
+	assert.throws(
+		() => {
+			he.decode('&#', {
+				strict: true,
+			});
+		},
+		Error,
+		'Parse error: decoding `&#` with no digits in strict mode',
+	);
+	assert.equal(
+		he.decode('&#x', {
+			strict: false,
+		}),
+		'&#x',
+		'Decoding `&#x` with no digits in error-tolerant mode',
+	);
+	assert.throws(
+		() => {
+			he.decode('&#x', {
+				strict: true,
+			});
+		},
+		Error,
+		'Parse error: decoding `&#x` with no digits in strict mode',
+	);
+	assert.equal(
+		he.decode('&#X', {
+			strict: false,
+		}),
+		'&#X',
+		'Decoding `&#X` with no digits in error-tolerant mode',
+	);
+	assert.throws(
+		() => {
+			he.decode('&#X', {
+				strict: true,
+			});
+		},
+		Error,
+		'Parse error: decoding `&#X` with no digits in strict mode',
+	);
+	assert.equal(
 		he.decode('&#00'),
 		'\uFFFD',
 		'Decoding `&#00` numeric character reference (see issue #43)',
