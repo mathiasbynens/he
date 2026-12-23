@@ -5991,6 +5991,20 @@ test('decode', () => {
 		'An ambiguous ampersand that already has a semicolon should not ' +
 			'blame a missing semicolon (see issue #51)',
 	);
+	for (const isAttributeValue of [false, true]) {
+		assert.equal(
+			he.decode('/?a=1&b=2&c', { isAttributeValue, strict: true }),
+			'/?a=1&b=2&c',
+			'An unrecognized reference without a semicolon is not a parse error',
+		);
+		assert.throws(
+			() => {
+				he.decode('/?a=1&b;', { isAttributeValue, strict: true });
+			},
+			/named character reference was not recognized/,
+			'An unrecognized reference with a semicolon is a parse error',
+		);
+	}
 	assert.throws(
 		() => {
 			he.decode('&amp', {
