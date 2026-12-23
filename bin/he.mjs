@@ -5,6 +5,7 @@ import * as he from '../src/he.mjs';
 const { version } = packageJson;
 
 const strings = process.argv.slice(2);
+const argumentCount = strings.length;
 const stdin = process.stdin;
 const options = {};
 const log = console.log;
@@ -101,9 +102,10 @@ const main = () => {
 		return process.exit(0);
 	}
 
-	for (const string of strings) {
-		// Process options.
-		const flag = flags.get(string);
+	for (const [index, string] of strings.entries()) {
+		// Process options. Piped input (which is appended to the arguments) is
+		// always a string to process, even if it looks like an option.
+		const flag = index < argumentCount && flags.get(string);
 		if (flag) {
 			flag();
 			continue;
