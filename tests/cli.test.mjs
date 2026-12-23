@@ -37,6 +37,14 @@ test('cli: --decode via stdin', async () => {
 	assert.equal(stdout, '\u00A9 \uD834\uDF06\n');
 });
 
+test('cli: piped input is never treated as an option', async () => {
+	for (const input of ['--decimal', '--decode', '--strict']) {
+		const { code, stdout } = await run(['--escape'], input);
+		assert.equal(code, 0);
+		assert.equal(stdout, `${input}\n`);
+	}
+});
+
 test('cli: --encode with flags', async () => {
 	const { code, stdout } = await run(
 		['--use-named-refs', '--decimal'],
