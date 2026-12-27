@@ -6433,6 +6433,15 @@ test('encode', () => {
 		'All kinds of symbols when `encodeEverything: true, useNamedReferences: true`',
 	);
 	assert.equal(
+		he.encode('fja', {
+			encodeEverything: true,
+			useNamedReferences: true,
+			decimal: true,
+		}),
+		'&fjlig;&#97;',
+		'`&fjlig;` shortening when `encodeEverything: true, useNamedReferences: true, decimal: true`',
+	);
+	assert.equal(
 		he.encode('foo\uD800bar'),
 		'foo&#xD800;bar',
 		'Lone high surrogate',

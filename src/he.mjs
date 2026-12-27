@@ -120,7 +120,7 @@ const encode = (string, options) => {
 			string = string
 				.replace(/&gt;\u20D2/g, '&nvgt;')
 				.replace(/&lt;\u20D2/g, '&nvlt;')
-				.replace(/&#x66;&#x6A;/g, '&fjlig;');
+				.replace(/&#x66;&#x6A;|&#102;&#106;/g, '&fjlig;');
 		}
 		// Encode non-ASCII symbols.
 		if (useNamedReferences) {
